@@ -1,0 +1,28 @@
+# Local environment files
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# JavaScript dependencies and build output
+node_modules/
+dist/
+.vite/
+
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Coverage reports
+coverage/
+.coverage
+htmlcov/
+
+# OS files
+.DS_Store
+Thumbs.db
