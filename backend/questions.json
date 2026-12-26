@@ -1,0 +1,338 @@
+[
+  {
+    "id": "sql-indexes",
+    "topic": "SQL",
+    "difficulty": "Foundational",
+    "title": "Database indexes",
+    "prompt": "How do database indexes improve query performance, and when can an index slow things down?",
+    "rubric_version": 1,
+    "concepts": [
+      {
+        "id": "index_lookup",
+        "label": "Faster lookup",
+        "acceptable": "An index organizes key values and row references so the database can find matching rows without scanning every row.",
+        "mistake": "An index stores an entire independent copy of the table or makes every query faster."
+      },
+      {
+        "id": "index_selectivity",
+        "label": "Query and index fit",
+        "acceptable": "A useful index matches a filter, join, or ordering and is more helpful when it eliminates many rows.",
+        "mistake": "The planner must always use an existing index."
+      },
+      {
+        "id": "index_write_cost",
+        "label": "Write and storage costs",
+        "acceptable": "Inserts, deletes, or relevant updates maintain the index and the index also uses storage.",
+        "mistake": "Indexes have no maintenance or space cost."
+      }
+    ]
+  },
+  {
+    "id": "py-mutability",
+    "topic": "Python",
+    "difficulty": "Foundational",
+    "title": "Lists and tuples",
+    "prompt": "When would you choose a list or a tuple in Python, and how does mutability affect that choice?",
+    "rubric_version": 1,
+    "concepts": [
+      {
+        "id": "py_sequence_mutability",
+        "label": "Sequence mutability",
+        "acceptable": "Lists support modifying membership in place, while tuple positions cannot be reassigned.",
+        "mistake": "The contents of an object referenced by a tuple can never change."
+      },
+      {
+        "id": "py_sequence_choice",
+        "label": "Appropriate use",
+        "acceptable": "Lists suit changing collections. Tuples suit fixed records or values meant to be treated as fixed.",
+        "mistake": "Tuples are always preferable because they are faster."
+      },
+      {
+        "id": "py_tuple_hash",
+        "label": "Hashability",
+        "acceptable": "A tuple can be used as a dictionary key if all its elements are hashable. Lists are unhashable.",
+        "mistake": "Every tuple is hashable regardless of its elements."
+      }
+    ]
+  },
+  {
+    "id": "api-http-methods",
+    "topic": "APIs",
+    "difficulty": "Foundational",
+    "title": "HTTP methods",
+    "prompt": "How would you choose between GET, POST, PUT, and DELETE for a resource API?",
+    "rubric_version": 1,
+    "concepts": [
+      {
+        "id": "http_safe_get",
+        "label": "GET and safety",
+        "acceptable": "GET retrieves a representation and should not request a state change.",
+        "mistake": "Use GET for destructive actions since it is easy to call."
+      },
+      {
+        "id": "http_create_replace",
+        "label": "POST and PUT",
+        "acceptable": "POST submits data for resource-specific processing, often creating a resource. PUT sets or replaces the representation at a known URI.",
+        "mistake": "PUT always means a partial update or POST has to create a resource."
+      },
+      {
+        "id": "http_delete_idempotent",
+        "label": "Idempotency and DELETE",
+        "acceptable": "PUT and DELETE are idempotent in intended effect. DELETE removes the target association, even if repeated responses vary.",
+        "mistake": "Idempotency means identical response codes every time."
+      }
+    ]
+  },
+  {
+    "id": "sys-cache",
+    "topic": "Systems",
+    "difficulty": "Foundational",
+    "title": "Caching basics",
+    "prompt": "Why add a cache to a read-heavy service, and how would you handle stale entries?",
+    "rubric_version": 1,
+    "concepts": [
+      {
+        "id": "cache_hits",
+        "label": "Hits and misses",
+        "acceptable": "A hit avoids slower backend work. A miss loads from the source and can populate the cache.",
+        "mistake": "The cache guarantees every read is faster."
+      },
+      {
+        "id": "cache_invalidation",
+        "label": "Freshness",
+        "acceptable": "TTL bounds staleness in common designs. Invalidating or updating on writes can improve freshness and adds coordination.",
+        "mistake": "A TTL guarantees that clients always see the latest write."
+      },
+      {
+        "id": "cache_tradeoff",
+        "label": "Trade-offs",
+        "acceptable": "Balance freshness, memory, hit rate, and source load. Discuss a concrete risk such as miss bursts.",
+        "mistake": "A cache replaces the durable source of truth."
+      }
+    ]
+  },
+  {
+    "id": "py-generators",
+    "topic": "Python",
+    "difficulty": "Intermediate",
+    "title": "Generators and iteration",
+    "prompt": "How would a generator help when processing a file that is too large to fit comfortably in memory?",
+    "rubric_version": 1,
+    "concepts": [
+      {
+        "id": "py_lazy_yield",
+        "label": "Lazy production",
+        "acceptable": "A generator yields values on demand and resumes execution where it paused.",
+        "mistake": "A generator eagerly creates all its values before iteration starts."
+      },
+      {
+        "id": "py_stream_memory",
+        "label": "Bounded memory",
+        "acceptable": "Read and transform records one at a time or in chunks, avoiding a full in-memory collection.",
+        "mistake": "Calling list on the generator keeps memory use bounded."
+      },
+      {
+        "id": "py_generator_limits",
+        "label": "Iterator lifecycle",
+        "acceptable": "A generator is exhausted after one pass, and resources must remain open during consumption and be closed afterward.",
+        "mistake": "The same exhausted generator automatically restarts."
+      }
+    ]
+  },
+  {
+    "id": "sql-joins",
+    "topic": "SQL",
+    "difficulty": "Foundational",
+    "title": "Inner and left joins",
+    "prompt": "How do INNER JOIN and LEFT JOIN differ, and how could you list customers who have never placed an order?",
+    "rubric_version": 1,
+    "concepts": [
+      {
+        "id": "join_inner",
+        "label": "Inner join",
+        "acceptable": "An inner join returns matching pairs only.",
+        "mistake": "An inner join includes unmatched rows padded with NULLs."
+      },
+      {
+        "id": "join_left",
+        "label": "Left join",
+        "acceptable": "A left join preserves left-side rows and adds NULL right-side fields when unmatched.",
+        "mistake": "A left join preserves unmatched rows from both tables."
+      },
+      {
+        "id": "join_antimatch",
+        "label": "Detecting unmatched rows",
+        "acceptable": "Left join orders on customer ID and filter a non-nullable order key for NULL, or use NOT EXISTS.",
+        "mistake": "Filtering an arbitrary nullable right-side field always identifies unmatched rows."
+      }
+    ]
+  },
+  {
+    "id": "api-idempotency",
+    "topic": "APIs",
+    "difficulty": "Intermediate",
+    "title": "Safe payment retries",
+    "prompt": "A request to create a payment times out. How can clients retry without charging the customer twice?",
+    "rubric_version": 1,
+    "concepts": [
+      {
+        "id": "payment_key",
+        "label": "Stable idempotency key",
+        "acceptable": "A client creates a key per intended payment and reuses it on retries. The server scopes the key and checks payload consistency.",
+        "mistake": "Generate a new key for each network retry."
+      },
+      {
+        "id": "payment_atomicity",
+        "label": "Concurrency and uncertain outcomes",
+        "acceptable": "Atomically reserve a unique key, handle in-flight requests, and carry the key to the payment provider or reconcile uncertain outcomes.",
+        "mistake": "Check for a key and charge before inserting the key in a separate unprotected step."
+      },
+      {
+        "id": "payment_replay",
+        "label": "Result and retention",
+        "acceptable": "Store and replay a known outcome and define retention, conflict, and pending behavior.",
+        "mistake": "A timeout proves the provider never charged the customer."
+      }
+    ]
+  },
+  {
+    "id": "sys-load-balance",
+    "topic": "Systems",
+    "difficulty": "Intermediate",
+    "title": "Load balancing",
+    "prompt": "How would you distribute requests across several service instances and keep traffic away from unhealthy instances?",
+    "rubric_version": 1,
+    "concepts": [
+      {
+        "id": "lb_routing",
+        "label": "Routing strategy",
+        "acceptable": "Route across instances using a policy such as round robin, least connections, or weighted balancing.",
+        "mistake": "Each incoming request must be broadcast to all servers."
+      },
+      {
+        "id": "lb_health",
+        "label": "Health checks",
+        "acceptable": "Remove unhealthy instances using health signals and reintroduce them when ready.",
+        "mistake": "A load balancer guarantees health without ever checking backends."
+      },
+      {
+        "id": "lb_session",
+        "label": "State and draining",
+        "acceptable": "Use stateless instances or shared state where practical, and drain in-flight work when removing a healthy instance.",
+        "mistake": "Local session state remains available on every instance automatically."
+      }
+    ]
+  },
+  {
+    "id": "py-defaults",
+    "topic": "Python",
+    "difficulty": "Intermediate",
+    "title": "Mutable default arguments",
+    "prompt": "Why can a default parameter like items=[] cause surprising results across calls, and how would you fix it?",
+    "rubric_version": 1,
+    "concepts": [
+      {
+        "id": "py_default_evaluation",
+        "label": "Definition-time evaluation",
+        "acceptable": "The default expression runs when the function is defined and the same list is reused when omitted.",
+        "mistake": "A fresh default list is created for every call."
+      },
+      {
+        "id": "py_default_mutation",
+        "label": "Observable mutation",
+        "acceptable": "Mutating the shared list makes values appear in subsequent calls that omit the parameter.",
+        "mistake": "Assigning a new local value mutates the original default object."
+      },
+      {
+        "id": "py_default_sentinel",
+        "label": "Fresh per-call defaults",
+        "acceptable": "Use None or a distinct sentinel and create a new list inside the function when the argument is omitted.",
+        "mistake": "Replace the default list with a different mutable object without changing initialization."
+      }
+    ]
+  },
+  {
+    "id": "sql-transactions",
+    "topic": "SQL",
+    "difficulty": "Intermediate",
+    "title": "Transactions and isolation",
+    "prompt": "How would you make a transfer between two accounts reliable when several requests can run at once?",
+    "rubric_version": 1,
+    "concepts": [
+      {
+        "id": "txn_atomic",
+        "label": "Atomic changes",
+        "acceptable": "Perform debit and credit in a transaction and roll both back on failure.",
+        "mistake": "Committing each update separately preserves atomicity."
+      },
+      {
+        "id": "txn_concurrency",
+        "label": "Concurrent correctness",
+        "acceptable": "Use guarded updates, row locks in consistent order, or serializable isolation with retries to preserve the balance invariant.",
+        "mistake": "A read-then-write sequence is safe under every isolation level."
+      },
+      {
+        "id": "txn_validation",
+        "label": "Invariants and recovery",
+        "acceptable": "Check the amount and sufficient funds and handle transient conflicts or duplicate requests deliberately.",
+        "mistake": "Retry any failure blindly, including a confirmed successful transfer."
+      }
+    ]
+  },
+  {
+    "id": "api-pagination",
+    "topic": "APIs",
+    "difficulty": "Advanced",
+    "title": "Cursor pagination",
+    "prompt": "A feed changes frequently as clients page through it. How would you design a cursor-based pagination API?",
+    "rubric_version": 1,
+    "concepts": [
+      {
+        "id": "cursor_order",
+        "label": "Stable total order",
+        "acceptable": "Order by stable sort keys and a unique tie-breaker. The cursor records the boundary.",
+        "mistake": "Use a timestamp alone even when many items can have the same timestamp."
+      },
+      {
+        "id": "cursor_query",
+        "label": "Keyset query",
+        "acceptable": "Fetch rows past the boundary with a matching sort and index. Return a next cursor and apply consistent filters.",
+        "mistake": "Convert the cursor to an OFFSET and expect stable behavior under inserts."
+      },
+      {
+        "id": "cursor_consistency",
+        "label": "Change semantics",
+        "acceptable": "Explain how changes affect results and use a snapshot or high-water mark if stronger consistency is required.",
+        "mistake": "Cursor pagination guarantees a snapshot of a changing data set."
+      }
+    ]
+  },
+  {
+    "id": "sys-queues",
+    "topic": "Systems",
+    "difficulty": "Advanced",
+    "title": "Background jobs",
+    "prompt": "A job queue sometimes delivers a message twice. How would you make a worker process jobs reliably?",
+    "rubric_version": 1,
+    "concepts": [
+      {
+        "id": "queue_ack",
+        "label": "Acknowledgment and recovery",
+        "acceptable": "Acknowledge after durable work succeeds. A lease or visibility timeout allows redelivery after a crash.",
+        "mistake": "Acknowledge before doing the work to prevent duplication."
+      },
+      {
+        "id": "queue_idempotency",
+        "label": "Idempotent effects",
+        "acceptable": "Use a stable job key, atomic state or deduplication, and idempotent downstream calls where available.",
+        "mistake": "At-least-once delivery implies exactly-once external effects."
+      },
+      {
+        "id": "queue_retry",
+        "label": "Bounded retries",
+        "acceptable": "Use backoff and attempt limits, and isolate repeatedly failing messages for investigation.",
+        "mistake": "Requeue every error immediately and forever."
+      }
+    ]
+  }
+]

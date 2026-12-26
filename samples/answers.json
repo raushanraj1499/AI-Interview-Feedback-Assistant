@@ -1,0 +1,85 @@
+[
+  {
+    "id": "indexes-strong",
+    "category": "strong",
+    "question_id": "sql-indexes",
+    "transcript": "An index keeps an ordered structure of key values and row references. For a selective filter on an indexed column, the database can jump to the matching rows instead of scanning the whole table. If most rows match, a scan can be cheaper. An index also takes disk space, and inserts and updates can be slower because the index must be maintained.",
+    "scores": {
+      "relevance": 5,
+      "technical_coverage": 5,
+      "communication_clarity": 5
+    },
+    "expected_concepts": {
+      "index_lookup": "covered",
+      "index_selectivity": "covered",
+      "index_write_cost": "covered"
+    },
+    "audio": "indexes-strong.wav"
+  },
+  {
+    "id": "indexes-partial",
+    "category": "partial",
+    "question_id": "sql-indexes",
+    "transcript": "It gives the database a way to find the records it is looking for without looking through every record in the table.",
+    "scores": {
+      "relevance": 4,
+      "technical_coverage": 3,
+      "communication_clarity": 4
+    },
+    "expected_concepts": {
+      "index_lookup": "covered",
+      "index_selectivity": "missing",
+      "index_write_cost": "missing"
+    },
+    "audio": "indexes-partial.wav"
+  },
+  {
+    "id": "defaults-incorrect",
+    "category": "incorrect",
+    "question_id": "py-defaults",
+    "transcript": "Python makes a new list every time you call the function. If something is left over from the last call, it must be stored in a different variable. I would keep the empty list as the default.",
+    "scores": {
+      "relevance": 5,
+      "technical_coverage": 1,
+      "communication_clarity": 4
+    },
+    "expected_concepts": {
+      "py_default_evaluation": "incorrect",
+      "py_default_mutation": "incorrect",
+      "py_default_sentinel": "incorrect"
+    },
+    "audio": "defaults-incorrect.wav"
+  },
+  {
+    "id": "indexes-off-topic",
+    "category": "off-topic",
+    "question_id": "sql-indexes",
+    "transcript": "I would use a load balancer to send HTTP requests to multiple application servers. It can take an unhealthy server out of rotation.",
+    "scores": {
+      "relevance": 1,
+      "technical_coverage": 1,
+      "communication_clarity": 5
+    },
+    "expected_concepts": {
+      "index_lookup": "missing",
+      "index_selectivity": "missing",
+      "index_write_cost": "missing"
+    }
+  },
+  {
+    "id": "defaults-unclear",
+    "category": "unclear",
+    "question_id": "py-defaults",
+    "transcript": "The list is there first, I think, and it stays where it was when there is, like, another one, which is the same one. You can do the other thing inside.",
+    "scores": {
+      "relevance": 3,
+      "technical_coverage": 2,
+      "communication_clarity": 1
+    },
+    "expected_concepts": {
+      "py_default_evaluation": "partial",
+      "py_default_mutation": "partial",
+      "py_default_sentinel": "missing"
+    }
+  }
+]
